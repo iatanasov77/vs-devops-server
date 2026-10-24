@@ -16,6 +16,18 @@ node default
 	include stdlib 
 
     ######################################################
+    # Disable Selinux and Firewalld
+    ######################################################
+    class { selinux:
+        mode => 'disabled',
+    }
+    
+    class { 'firewalld':
+        service_ensure => 'stopped',
+        service_enable => false,
+    }
+
+    ######################################################
     # Setup DevEnv
     ######################################################
     $vsConfig       = parseyaml( $facts['vs_config'] )
